@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning DOM</title>
+</head>
+
+<body style="background-color:black;color:white">
+
+    <!-- Parent div ke andar humne 4 child div banaye hain -->
+    <div>
+        <div class="parent">
+
+            <!-- Ye sabhi parent ke child elements hain -->
+            <div class="day">MONDAY</div>
+            <div class="day">TUESDAY</div>
+            <div class="day">WEDNESDAY</div>
+            <div class="day">THURSDAY</div>
+
+        </div>
+    </div>
+
+</body>
+
+<script>
+
+    // querySelector() se hum HTML mein class, id ya element select kar sakte hain.
+    // Yahan humne .parent class ko select kiya hai.
+    const parent = document.querySelector(".parent");
+
+    // parent element ko console mein print karne ke liye
+    // console.log(parent);
+
+
+    // children property se parent ke saare direct HTML child elements milte hain.
+    // Ye HTMLCollection return karta hai.
+    // console.log(parent.children);
+
+
+    // children[0] se first child element access kar rahe hain.
+    // innerHTML se uske andar ka HTML content milta hai.
+    // console.log(parent.children[0].innerHTML);
+
+
+    // Loop ki help se parent ke saare child elements access kar rahe hain.
+    // parent.children.length se total child elements ki count milti hai.
+
+    // for (let i = 0; i < parent.children.length; i++) {
+    //     console.log(parent.children[i].innerHTML);
+    // }
+
+
+    // children[1] se second child element select kiya.
+    // style.color ki help se uske text ka color orange kar diya.
+
+    // parent.children[1].style.color = "orange";
+
+
+    // firstElementChild se parent ka first HTML element access hota hai.
+    // Yahan MONDAY element milega.
+
+    // console.log(parent.firstElementChild.innerHTML);
+
+
+    // lastElementChild se parent ka last HTML element access hota hai.
+    // Yahan THURSDAY element milega.
+
+    // console.log(parent.lastElementChild.innerHTML);
+
+
+    // querySelector(".day") first matching day class element select karega.
+    // Yahan MONDAY select hoga.
+
+    // const dayOne = document.querySelector(".day");
+
+
+    // Selected element ko console mein print kar rahe hain.
+    // console.log(dayOne);
+
+
+    // parentElement se selected element ka direct parent access hota hai.
+    // Yahan MONDAY ka parent element milega, yani .parent div.
+
+    // console.log(dayOne.parentElement);
+
+
+    // nextElementSibling se current element ke next HTML sibling ko access karte hain.
+    // Yahan MONDAY ke baad TUESDAY milega.
+
+    // console.log(dayOne.nextElementSibling);
+
+
+    // childNodes se parent ke saare child nodes milte hain.
+    // Ismein HTML elements ke saath text nodes aur comments bhi aa sakte hain.
+    // HTML indentation aur line breaks bhi text nodes create karte hain.
+
+    console.log("NODES:", parent.childNodes);
+
+
+</script>
+</html>
