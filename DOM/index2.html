@@ -1,11 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>More About Dom</title>
+    <title>More About DOM</title>
 </head>
+
 <body style="background-color:black;color:white">
-    <h1>Ankit Singh</h1>
+
 </body>
+
+<script>
+
+    // createElement() ki help se hum JavaScript ke through
+    // ek naya HTML div element create kar rahe hain.
+    const div = document.createElement("div");
+
+    // Abhi ye div sirf memory mein create hua hai.
+    // Ye directly HTML body mein add nahi hua hai.
+    console.log(div);
+
+
+    // className se created div ko CSS class assign kar rahe hain.
+    div.className = "main";
+
+
+    // id property se div ko unique ID de rahe hain.
+    // Math.random() random decimal number generate karta hai.
+    // Math.round() us number ko nearest integer mein convert karta hai.
+    // Isliye har baar ID randomly generate hogi (1 se 11 tak).
+    div.id = Math.round(Math.random() * 10 + 1);
+
+
+    // setAttribute() se HTML element mein attribute add kar sakte hain.
+    // Yahan div ka title attribute set kar rahe hain.
+    // Browser mein div par mouse hover karne par title show ho sakta hai.
+    div.setAttribute("title", "this is div");
+
+
+    // style property ki help se div ka background color red kar rahe hain.
+    div.style.backgroundColor = "red";
+
+
+    // innerText ki help se bhi div ke andar text add kar sakte hain.
+    // div.innerText = "Ankit Singh";
+
+
+    // createTextNode() se ek text node create kar rahe hain.
+    // Abhi ye text node div ke andar add nahi hua hai.
+    const addText = document.createTextNode("Ankit Singh");
+
+
+    // appendChild() ki help se created text node ko div ke andar add kar rahe hain.
+    div.appendChild(addText);
+
+
+    // IMPORTANT:
+    // Abhi tak div sirf memory mein create hua hai.
+    // Isko actual webpage par show karne ke liye body mein append karna hoga.
+
+    document.body.appendChild(div);
+
+</script>
 </html>

@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+
+<body style="background-color:black;color:white">
+
+    <!-- Parent ul element jiske andar initially 2 li elements hain -->
+    <ul class="language">
+        <li>javascript</li>
+        <li>python</li>
+    </ul>
+
+</body>
+
+<script>
+
+    // ==========================================
+    // 1. ADD NEW ELEMENTS USING innerHTML
+    // ==========================================
+
+    function addLanguage(langName) {
+
+        // JavaScript ki help se ek naya li element create kar rahe hain.
+        const li = document.createElement("li");
+
+        // innerHTML se li ke andar text ya HTML content add kar rahe hain.
+        // Template literal ki help se langName ki value insert kar rahe hain.
+        li.innerHTML = `${langName}`;
+
+        // language class wala ul select kar rahe hain.
+        // appendChild() se naye li ko ul ke last mein add kar rahe hain.
+        document.querySelector(".language").appendChild(li);
+    }
+
+    // Function call karke naye languages add kar rahe hain.
+    addLanguage("java");
+    addLanguage("c++");
+    addLanguage("ruby");
+
+
+    // ==========================================
+    // 2. ADD NEW ELEMENTS USING createTextNode()
+    // ==========================================
+
+    function addOptiLanguage(langName) {
+
+        // Ek naya li element create kar rahe hain.
+        const li = document.createElement("li");
+
+        // createTextNode() se ek text node create kar rahe hain.
+        // appendChild() se text node ko li ke andar add kar rahe hain.
+        li.appendChild(document.createTextNode(langName));
+
+        // Naye li element ko ul ke last mein append kar rahe hain.
+        document.querySelector(".language").appendChild(li);
+    }
+
+    // Function call karke naye languages add kar rahe hain.
+    addOptiLanguage("php");
+    addOptiLanguage("c#");
+
+
+    // ==========================================
+    // 3. EDIT OR REPLACE EXISTING ELEMENT
+    // ==========================================
+
+    // ul ke andar second li element select kar rahe hain.
+    // :nth-child(2) ka matlab parent ka second child.
+    const secondLang = document.querySelector(".language li:nth-child(2)");
+
+    // innerHTML se existing li ka content change kar sakte hain.
+    // secondLang.innerHTML = "Mojo";
+
+
+    // Ek naya li element create kar rahe hain.
+    const newli = document.createElement("li");
+
+    // textContent se naye li ke andar text add kar rahe hain.
+    newli.textContent = "Mojo";
+
+    // replaceWith() existing second li ko naye li se replace karta hai.
+    // Yahan Python replace hokar Mojo ho jayega.
+    secondLang.replaceWith(newli);
+
+
+    // ==========================================
+    // 4. REMOVE ELEMENT FROM DOM
+    // ==========================================
+
+    // querySelector() se ul ka last li element select kar rahe hain.
+    // :last-child ka matlab parent ka last child element.
+    const lastLang = document.querySelector("li:last-child");
+
+    // remove() method selected element ko DOM se completely remove kar deta hai.
+    // Yahan last language c# remove ho jayegi.
+    lastLang.remove();
+
+
+    // ==========================================
+    // FINAL OUTPUT
+    // ==========================================
+
+    // javascript
+    // Mojo
+    // java
+    // c++
+    // ruby
+    // php
+
+</script>
+</html>
